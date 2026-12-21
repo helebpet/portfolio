@@ -651,7 +651,9 @@ html.dark .meta-group h2 {
         "f f f f f g g g h h h h"
         "i i i i i g g g h h h h"
         "i i i i i j j j j k k k"
-        "i i i i i j j j j k k k";
+        "i i i i i j j j j k k k"
+        "i i i i i j j j j l l l"
+        "i i i i i j j j j l l l";
     grid-auto-rows: 128px;
     gap: var(--grid-gap);
     /* No bottom margin: .footer-wrapper already sets the gap to the footer, and
@@ -671,6 +673,7 @@ html.dark .meta-group h2 {
 .projects-grid .project-card:nth-child(9)  { grid-area: i; }
 .projects-grid .project-card:nth-child(10) { grid-area: j; }
 .projects-grid .project-card:nth-child(11) { grid-area: k; }
+.projects-grid .project-card:nth-child(12) { grid-area: l; }
 
 /* Each card fills its block: the thumbnail takes whatever height is left once
    the blocks butt up against each other with nothing hanging below them. */
