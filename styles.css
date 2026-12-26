@@ -1148,7 +1148,7 @@ html.dark .inquiry-intro {
 
 .form-input::placeholder,
 .form-textarea::placeholder {
-    color: #999;
+    color: #767676;
     opacity: 1;
 }
 
@@ -1249,6 +1249,141 @@ html.dark .inquiry-intro {
     font-size: 13px;
     font-style: italic;
     line-height: 1.6;
+}
+
+
+/* Form usability layer -----------------------------------------------------
+   Required/optional note, hints, inline errors, visible keyboard focus,
+   a clear sending and result state. */
+.form-note {
+    font-family: 'Xanh Mono', monospace;
+    font-size: 13px;
+    color: #555;
+    margin: -12px 0 0;
+}
+
+.inquiry fieldset.field-pills {
+    display: block;
+    min-width: 0;
+}
+
+.inquiry fieldset legend.form-label {
+    padding: 0;
+    margin-bottom: 10px;
+}
+
+.form-hint {
+    font-size: 13px;
+    color: #767676;
+    margin-left: 8px;
+}
+
+.inquiry .pills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.inquiry .pill {
+    margin: 0;
+}
+
+.inquiry .pill span {
+    min-height: 40px;
+}
+
+/* Keyboard focus has to be visible. The field gets a thicker underline as
+   well as the purple wash, and the chips get a ring. */
+.inquiry .form-input:focus-visible,
+.inquiry .form-textarea:focus-visible {
+    box-shadow: 0 2px 0 0 currentColor;
+}
+
+.inquiry .pill input:focus-visible + span {
+    outline: 2px solid #000;
+    outline-offset: 3px;
+}
+
+html.dark .inquiry .pill input:focus-visible + span {
+    outline-color: #e8e8e8;
+}
+
+.form-error {
+    font-family: 'Xanh Mono', monospace;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #b00020;
+    margin: 2px 0 0;
+}
+
+.form-error:not([hidden])::before {
+    content: "! ";
+    font-weight: 700;
+}
+
+html.dark .form-error {
+    color: #ff8a80;
+}
+
+.inquiry [aria-invalid="true"].form-input,
+.inquiry [aria-invalid="true"].form-textarea {
+    border-bottom-color: #b00020;
+    border-bottom-width: 2px;
+}
+
+html.dark .inquiry [aria-invalid="true"].form-input,
+html.dark .inquiry [aria-invalid="true"].form-textarea {
+    border-bottom-color: #ff8a80;
+}
+
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.form-actions .form-submit {
+    margin-top: 0;
+}
+
+.form-submit:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.form-status {
+    font-size: 15px;
+    font-style: normal;
+    padding: 12px 16px;
+    border-left: 3px solid #000;
+    outline: none;
+}
+
+.form-status.is-success {
+    border-left-color: #1b7f3b;
+}
+
+.form-status.is-error {
+    border-left-color: #b00020;
+}
+
+html.dark .form-status {
+    border-left-color: #e8e8e8;
+}
+
+html.dark .form-status.is-success {
+    border-left-color: #7be39b;
+}
+
+html.dark .form-status.is-error {
+    border-left-color: #ff8a80;
+}
+
+@media (max-width: 600px) {
+    .inquiry .pill span {
+        min-height: 44px;
+    }
 }
 
 /* Dark mode: the card was hard-coded to a white background regardless of

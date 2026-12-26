@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://use.typekit.net" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Xanh+Mono:ital@0;1&display=swap">
     <link rel="stylesheet" href="https://use.typekit.net/vzz8cwm.css">
-    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="stylesheet" href="styles.css?v=5">
     <script src="dark-mode.js"></script>
 </head>
 <body>
@@ -54,58 +54,60 @@
                         <input type="hidden" name="subject" value="New project inquiry from petrahelebrantova.com">
                         <input type="checkbox" name="botcheck" class="form-honeypot" tabindex="-1" autocomplete="off">
 
+                        <p class="form-note">All fields are required except budget.</p>
+
                         <div class="form-row">
                             <div class="form-field">
                                 <label class="form-label" for="f-name">Full name</label>
-                                <input type="text" id="f-name" name="name" class="form-input" placeholder="Your full name" autocomplete="name" required>
+                                <input type="text" id="f-name" name="name" class="form-input" placeholder="Your full name" autocomplete="name" required aria-describedby="e-name">
+                                <p class="form-error" id="e-name" hidden></p>
                             </div>
 
                             <div class="form-field">
                                 <label class="form-label" for="f-email">Email</label>
-                                <input type="email" id="f-email" name="email" class="form-input" placeholder="your@email.com" autocomplete="email" required>
+                                <input type="email" id="f-email" name="email" class="form-input" placeholder="name@example.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-describedby="e-email">
+                                <p class="form-error" id="e-email" hidden></p>
                             </div>
                         </div>
 
                         <div class="form-group">
-                            <div class="form-field">
-                                <span class="form-label">Project type</span>
-                                <fieldset class="field-pills">
-                                    <legend class="visually-hidden">Project type</legend>
-                                    <span class="pills-row">
-                                        <label class="pill"><input type="checkbox" name="project_type" value="Brand Identity"><span>Brand Identity</span></label>
-                                        <label class="pill"><input type="checkbox" name="project_type" value="Packaging"><span>Packaging</span></label>
-                                        <label class="pill"><input type="checkbox" name="project_type" value="Web Design"><span>Web Design</span></label>
-                                        <label class="pill"><input type="checkbox" name="project_type" value="Mobile App Design"><span>Mobile App Design</span></label>
-                                        <label class="pill"><input type="checkbox" name="project_type" value="Editorial Design"><span>Editorial Design</span></label>
-                                        <label class="pill"><input type="checkbox" name="project_type" value="Motion Design"><span>Motion Design</span></label>
-                                        <label class="pill"><input type="checkbox" name="project_type" value="Photography"><span>Photography</span></label>
-                                    </span>
-                                </fieldset>
-                            </div>
+                            <fieldset class="form-field field-pills" id="f-types" aria-describedby="e-types">
+                                <legend class="form-label">Project type <span class="form-hint">Select all that apply</span></legend>
+                                <span class="pills-row">
+                                    <label class="pill"><input type="checkbox" name="project_type" value="Brand Identity"><span>Brand Identity</span></label>
+                                    <label class="pill"><input type="checkbox" name="project_type" value="Packaging"><span>Packaging</span></label>
+                                    <label class="pill"><input type="checkbox" name="project_type" value="Web Design"><span>Web Design</span></label>
+                                    <label class="pill"><input type="checkbox" name="project_type" value="Mobile App Design"><span>Mobile App Design</span></label>
+                                    <label class="pill"><input type="checkbox" name="project_type" value="Editorial Design"><span>Editorial Design</span></label>
+                                    <label class="pill"><input type="checkbox" name="project_type" value="Motion Design"><span>Motion Design</span></label>
+                                    <label class="pill"><input type="checkbox" name="project_type" value="Photography"><span>Photography</span></label>
+                                </span>
+                                <p class="form-error" id="e-types" hidden></p>
+                            </fieldset>
 
                             <div class="form-field">
                                 <label class="form-label" for="f-about">Project details</label>
-                                <textarea id="f-about" name="about_the_project" class="form-textarea" rows="4" placeholder="What are you making, and what do you need from me?" required></textarea>
+                                <textarea id="f-about" name="about_the_project" class="form-textarea" rows="6" placeholder="What are you making, and what do you need from me?" required aria-describedby="e-about"></textarea>
+                                <p class="form-error" id="e-about" hidden></p>
                             </div>
                         </div>
 
-                        <div class="form-field">
-                            <span class="form-label">Budget</span>
-                            <fieldset class="field-pills">
-                                <legend class="visually-hidden">Budget range</legend>
-                                <!-- Provisional ranges: confirm before launch -->
-                                <span class="pills-row">
-                                    <label class="pill"><input type="radio" name="budget_range" value="Under $500"><span>Under $500</span></label>
-                                    <label class="pill"><input type="radio" name="budget_range" value="$500 - $1,500"><span>$500 - $1,500</span></label>
-                                    <label class="pill"><input type="radio" name="budget_range" value="$1,500 - $4,000"><span>$1,500 - $4,000</span></label>
-                                    <label class="pill"><input type="radio" name="budget_range" value="Over $4,000"><span>Over $4,000</span></label>
-                                    <label class="pill"><input type="radio" name="budget_range" value="Not sure yet"><span>Not sure yet</span></label>
-                                </span>
-                            </fieldset>
-                        </div>
+                        <fieldset class="form-field field-pills">
+                            <legend class="form-label">Budget <span class="form-hint">Optional, select one</span></legend>
+                            <!-- Provisional ranges: confirm before launch -->
+                            <span class="pills-row">
+                                <label class="pill"><input type="radio" name="budget_range" value="Under $500"><span>Under $500</span></label>
+                                <label class="pill"><input type="radio" name="budget_range" value="$500 to $1,500"><span>$500 to $1,500</span></label>
+                                <label class="pill"><input type="radio" name="budget_range" value="$1,500 to $4,000"><span>$1,500 to $4,000</span></label>
+                                <label class="pill"><input type="radio" name="budget_range" value="Over $4,000"><span>Over $4,000</span></label>
+                                <label class="pill"><input type="radio" name="budget_range" value="Not sure yet"><span>Not sure yet</span></label>
+                            </span>
+                        </fieldset>
 
-                        <button type="submit" class="form-submit">Send inquiry</button>
-                        <p class="form-status" role="status" aria-live="polite" hidden></p>
+                        <div class="form-actions">
+                            <button type="submit" class="form-submit">Send inquiry</button>
+                            <p class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+                        </div>
                     </form>
                 </section>
             </section>
@@ -153,7 +155,7 @@
     <script src="reveal.js"></script>
     <script src="typography.js"></script>
     <script src="cursor.js"></script>
-    <script src="form.js"></script>
+    <script src="form.js?v=2"></script>
     <script src="screensaver.js?v=11"></script>
 </body>
 </html>
