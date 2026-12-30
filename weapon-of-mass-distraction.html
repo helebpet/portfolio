@@ -12,40 +12,10 @@
     <link rel="stylesheet" href="https://use.typekit.net/vzz8cwm.css">
     <link rel="stylesheet" href="styles.css?v=3">
     <script src="dark-mode.js"></script>
-    <style>
-        /* Slideshow holds absolutely-positioned images, so it needs its own
-           height. aspect-ratio matches the source photos (3000x4000) so the
-           images are never stretched or cropped to fit a neighbour. */
-        .slideshow-container {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 3 / 4;
-            overflow: hidden;
-        }
-
-        .slideshow-image {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            position: absolute;
-            top: 0;
-            left: 0;
-            opacity: 0;
-            transition: opacity 1s ease-in-out;
-        }
-
-        .slideshow-image.active {
-            opacity: 1;
-        }
-
-        @keyframes fadeInOut {
-            0% { opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { opacity: 0; }
-        }
-
+<style>
+        .phone-model{width:100%;height:80vh;min-height:420px;background:radial-gradient(circle,#16345c,#050c1c 70%);}
     </style>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 </head>
 <body>
     <header class="top-bar" id="top">
@@ -64,10 +34,6 @@
 
     <div class="layout-wrapper">
         <main class="right-column">
-            <figure class="project-cover">
-                <img src="img/weapon-of-mass-distraction/1.jpg" alt="Weapon of Mass Distraction" width="2400" height="1889" loading="eager" fetchpriority="high" decoding="async">
-            </figure>
-
             <section class="project-intro">
                 <div class="project-meta">
                 <div class="meta-group">
@@ -93,14 +59,16 @@
                     <h2>Software</h2>
                     <ul>
                         <li>Photoshop</li>
+                        <li>Blender</li>
                         <li>Audacity</li>
+                        <li>TextEdit</li>
                     </ul>
                 </div>
                 </div>
 
                 <div class="project-lede">
                     <h1>Weapon of Mass Distraction</h1>
-                <p><em>Weapon of Mass Distraction</em> is a series of glitch art posters about our conflicted relationship with smartphones, where the title doubles as commentary on how devices made for connection now break apart our attention. The silhouetted crowds at the bottom of each poster were AI-generated to show people physically together but mentally lost in their screens. The project began with clean iPhone mockups, then corrupted them through databending: image files went into Audacity and got manipulated as audio data, while a text editor altered the raw image structure. Photoshop came in last to refine the distortions and create color variations.</p>
+                <p><em>Weapon of Mass Distraction</em> is a series of glitch art posters about our conflicted relationship with smartphones. Devices made for connection now break apart our attention. I modeled the phone in Blender, built the posters in Photoshop, and glitched them through databending.</p>
                 </div>
             </section>
 
@@ -110,38 +78,15 @@
                 <div class="project-grid images-only">
                     <!-- Images (Left Column) -->
                     <div class="image-column">
-                        <!-- First image full width -->
-                        
-                        <!-- Two columns: Slideshow and static image -->
                         <div class="image-row-2col">
-                            <!-- Slideshow for images 2-6 -->
-                            <div class="slideshow-container" id="posterSlideshow">
-                                <img src="img/weapon-of-mass-distraction/2.jpg" class="slideshow-image active" alt="Process image 2" loading="lazy" decoding="async" width="1800" height="2400">
-                                <img src="img/weapon-of-mass-distraction/3.jpg" class="slideshow-image" alt="Process image 3" loading="lazy" decoding="async" width="1800" height="2400">
-                                <img src="img/weapon-of-mass-distraction/4.jpg" class="slideshow-image" alt="Process image 4" loading="lazy" decoding="async" width="1800" height="2400">
-                                <img src="img/weapon-of-mass-distraction/5.jpg" class="slideshow-image" alt="Process image 5" loading="lazy" decoding="async" width="1800" height="2400">
-                                <img src="img/weapon-of-mass-distraction/6.jpg" class="slideshow-image" alt="Process image 6" loading="lazy" decoding="async" width="1800" height="2400">
-                            </div>
-                            <img src="img/weapon-of-mass-distraction/originalphoto.jpg" alt="Original photo before manipulation" loading="lazy" decoding="async" width="1553" height="2400">
+                            <video src="img/weapon-of-mass-distraction/blue-glitch.mp4" poster="img/weapon-of-mass-distraction/blue-glitch.jpg" width="640" height="990" autoplay muted loop playsinline preload="metadata" aria-label="Animated blue glitch poster"></video>
+                            <video src="img/weapon-of-mass-distraction/brown-glitch.mp4" poster="img/weapon-of-mass-distraction/brown-glitch.jpg" width="640" height="990" autoplay muted loop playsinline preload="metadata" aria-label="Animated brown glitch poster"></video>
                         </div>
-                        
-                        <!-- Two columns: Original poster and Poster 1 -->
                         <div class="image-row-2col">
-                            <img src="img/weapon-of-mass-distraction/OriginalPoster.jpg" alt="Original uncorrupted poster design" loading="lazy" decoding="async" width="1553" height="2400">
-                            <img src="img/weapon-of-mass-distraction/Poster1.jpg" alt="Weapon of Mass Distraction poster variation 1" loading="lazy" decoding="async" width="792" height="1224">
+                            <video src="img/weapon-of-mass-distraction/green-glitch.mp4" poster="img/weapon-of-mass-distraction/green-glitch.jpg" width="640" height="990" autoplay muted loop playsinline preload="metadata" aria-label="Animated green glitch poster"></video>
+                            <video src="img/weapon-of-mass-distraction/lilac-glitch.mp4" poster="img/weapon-of-mass-distraction/lilac-glitch.jpg" width="640" height="990" autoplay muted loop playsinline preload="metadata" aria-label="Animated lilac glitch poster"></video>
                         </div>
-                        
-                        <!-- Two columns: Poster 2 and Poster 5 -->
-                        <div class="image-row-2col">
-                            <img src="img/weapon-of-mass-distraction/Poster2.jpg" alt="Weapon of Mass Distraction poster variation 2" loading="lazy" decoding="async" width="990" height="1530">
-                            <img src="img/weapon-of-mass-distraction/poster5.jpg" alt="Weapon of Mass Distraction poster variation 5" loading="lazy" decoding="async" width="990" height="1530">
-                        </div>
-                        
-                        <!-- Two columns: Poster 3 and Poster 4 -->
-                        <div class="image-row-2col">
-                            <img src="img/weapon-of-mass-distraction/Poster3.jpg" alt="Weapon of Mass Distraction poster variation 3" loading="lazy" decoding="async" width="792" height="1224">
-                            <img src="img/weapon-of-mass-distraction/Poster4.jpg" alt="Weapon of Mass Distraction poster variation 4" loading="lazy" decoding="async" width="792" height="1224">
-                        </div>
+                        <model-viewer class="phone-model" src="img/weapon-of-mass-distraction/phone.glb" poster="img/weapon-of-mass-distraction/phone.png" alt="3D model of the phone, drag to rotate" camera-controls auto-rotate rotation-per-second="20deg" camera-orbit="20deg 85deg auto" shadow-intensity="0" exposure="1.1" touch-action="pan-y"></model-viewer>
                     </div>
                 </div>
             </section>
@@ -193,21 +138,6 @@
             </div>
         </footer>
     </div>
-    <script>
-        // Slideshow functionality
-        let currentSlide = 0;
-        const slides = document.querySelectorAll('#posterSlideshow .slideshow-image');
-        const totalSlides = slides.length;
-
-        function showNextSlide() {
-            slides[currentSlide].classList.remove('active');
-            currentSlide = (currentSlide + 1) % totalSlides;
-            slides[currentSlide].classList.add('active');
-        }
-
-        // Change slide every 4 seconds
-        setInterval(showNextSlide, 4000);
-    </script>
     <script src="media.js"></script>
     <script src="reveal.js"></script>
     <script src="typography.js"></script>
