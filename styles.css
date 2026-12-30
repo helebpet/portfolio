@@ -1221,18 +1221,18 @@ html.dark .inquiry-intro {
 }
 
 /* The pink/purple oval button used site-wide, same as everywhere else:
-   bigger and bolder than any field or pill above it, so it still reads as
+   bigger than any field or pill above it, so it still reads as
    the one thing the form is building toward, no divider needed. */
 .form-submit {
-    align-self: flex-start;
+    align-self: flex-end;
     margin-top: 8px;
     min-height: 48px;
     font-family: 'Xanh Mono', monospace;
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 400;
     color: #000;
     background: var(--accent-purple);
-    border: 1px solid #000;
+    border: 1px solid transparent;
     border-radius: 50px;
     padding: 14px 28px;
     cursor: pointer;
