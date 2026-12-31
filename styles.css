@@ -2483,3 +2483,30 @@ html.dark .is-active > .cursor-ring {
     white-space: nowrap;
     border: 0;
 }
+
+/* Unified buttons */
+.nav-button-left, .form-submit, .inquiry .pill span, .pill span {
+    box-sizing: border-box;
+    justify-content: center;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 22px;
+    border: 1px solid #000;
+    border-radius: 50px;
+    font-family: 'Xanh Mono', monospace;
+    font-size: 14px;
+    line-height: 1.2;
+    transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+.nav-button-left:hover, .form-submit:hover, .form-submit:focus-visible { background: var(--accent-green); }
+.pill input:not(:checked) + span:hover { background: var(--accent-green); color: #000; border-color: #000; }
+.nav-button-left:active, .form-submit:active, .pill span:active { transform: scale(0.97); }
+.form-submit:disabled { opacity: 0.6; background: var(--accent-purple); transform: none; }
+.nav-button-left:focus-visible, .form-submit:focus-visible, .inquiry .pill input:focus-visible + span {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: 50px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .nav-button-left:active, .form-submit:active, .pill span:active { transform: none; }
+}
