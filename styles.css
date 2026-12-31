@@ -2510,3 +2510,28 @@ html.dark .is-active > .cursor-ring {
 @media (prefers-reduced-motion: reduce) {
     .nav-button-left:active, .form-submit:active, .pill span:active { transform: none; }
 }
+
+/* Inquiry form: big headline, quiet form */
+.inquiry-title {
+    font-size: clamp(40px, 7.4vw, 92px);
+    line-height: 0.98;
+    max-width: 760px;
+    margin-bottom: 24px;
+}
+.inquiry-intro { font-size: 18px; margin-bottom: 64px; }
+html:not(.dark) .inquiry-intro { color: #333; }
+.inquiry form { max-width: 640px; margin-left: auto; margin-right: 0; }
+.inquiry .form-label, .inquiry fieldset legend.form-label { font-size: 14px; }
+html:not(.dark) .inquiry .form-label, html:not(.dark) .inquiry fieldset legend.form-label { color: #000; }
+.inquiry .form-note, .inquiry .form-hint { font-size: 12px; }
+.inquiry .form-actions .form-submit {
+    align-self: stretch;
+    width: 100%;
+    min-height: 64px;
+    font-size: 22px;
+}
+@media (max-width: 768px) {
+    .inquiry-intro { font-size: 16px; margin-bottom: 40px; }
+    .inquiry form { max-width: none; }
+}
+html.dark .inquiry .form-note, html.dark .inquiry .form-hint { color: #aaa; }
